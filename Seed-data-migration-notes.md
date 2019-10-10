@@ -6,7 +6,7 @@ config/initializers/hyrax_migrator.rb
 ```
 ```
 config.skip_field_mode = true
-config.migration_user = 'gregorio.luisramirez@oregonstate.edu'
+config.migration_user = 'admin@example.org'
 ```
 ### Tasks on a fresh OD2 Install
 
