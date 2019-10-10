@@ -35,7 +35,9 @@ Pending
 
 2. cd into `Baseball_jpegs` folder `/data/tmp/bagsclean/Baseball_jpegs/` and execute `zip_bags.sh`.
 
+```
 /data/tmp/bagsclean/Baseball_jpegs/zip_bags.sh:
+```
 ```
 #!/bin/bash
 
