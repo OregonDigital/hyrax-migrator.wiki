@@ -109,11 +109,11 @@ tail -f log/development.log
 
 ### Bulk delete by collection
 
-Add to OD2 `lib/tasks/migration/bulk_delete.rake` and set `batch_name` to a the folder name inside the path defined at `config.ingest_local_path` (defaults to `/data/tmp` in `config/initializers/hyrax_migrator.rb`) in OD2. 
+Add to OD2 `lib/tasks/migration/bulk_delete.rake` and set `batch_name` to a folder name inside the path defined at `config.ingest_local_path` (defaults to `/data/tmp` in `config/initializers/hyrax_migrator.rb`) in OD2. 
 
 Example 
 
-When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/tmp/batch_baseball` to get the PIDs to be removed for this folder/collection.
+When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/tmp/batch_baseball` to get the PIDs, and then remove them from the system.
 
 lib/tasks/migration/bulk_delete.rake:
 ```
