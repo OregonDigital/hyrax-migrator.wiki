@@ -31,7 +31,7 @@ Pending
 
 
 ## Ingest a collection or group of zip bags in a folder
-1. scp `bagsclean.tar.gz` from OD1 server to a local folder like `/data/tmp/` and untar, which creates `bagsclean` with subfolders for each seed data collections. 
+1. scp `bagsclean.tar.gz` from OD1 server to a local folder like `/data/tmp/` and untar, which would create `bagsclean` with subfolders for each seed data collections. 
 
 2. cd into `Baseball_jpegs` folder `/data/tmp/bagsclean/Baseball_jpegs/` and execute `zip_bags.sh`.
 
