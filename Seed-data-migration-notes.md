@@ -2,11 +2,6 @@
 
 ### Hyrax migrator configurations
 
-config/initializers/hyrax.rb
-```
-config.batch_user_key = 'gregorio.luisramirez@oregonstate.edu'
-config.audit_user_key = 'gregorio.luisramirez@oregonstate.edu'
-```
 config/initializers/hyrax_migrator.rb
 ```
 config.skip_field_mode = true
