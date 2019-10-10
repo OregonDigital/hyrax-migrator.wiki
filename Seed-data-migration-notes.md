@@ -112,7 +112,7 @@ Example
 
 When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/tmp/batch_baseball` to get the PIDs, and then remove them from the system.
 ```
-lib/tasks/migration/bulk_delete.rake:
+/data/lib/tasks/migration/bulk_delete.rake
 ```
 ```
 # frozen_string_literal: true
