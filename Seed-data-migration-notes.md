@@ -35,8 +35,75 @@ bundle exec rails hyrax:workflow:load
 Pending
 
 
-## Ingest a collection or group of bags in a folder
-Pending
+## Ingest a collection or group of zip bags in a folder
+1. scp `bagsclean.tar.gz` from OD1 server to a local folder like `/data/tmp/` and untar, which creates `bagsclean` with subfolders for each seed data collections. 
+
+2. cd into `Baseball_jpegs` folder `/data/tmp/bagsclean/Baseball_jpegs/` and execute `zip_bags.sh`.
+
+/data/tmp/bagsclean/Baseball_jpegs/zip_bags.sh:
+```
+#!/bin/bash
+
+# Usage: cd into the collection folder 'Baseball_jpegs' and run bash zip_bags.sh
+
+# Baseball jpegs (20) collection
+
+ARRAY=('3t945r08v'
+'4t64gn50h'
+'5138jf19t'
+'5t34sj883'
+'6t053g24j'
+'8c97kq715'
+'cc08hf952'
+'fb494874x'
+'js956g08w'
+'k0698775b'
+'ms35t889d'
+'pg15bf278'
+'rn3011720'
+'sq87bt983'
+'sx61dm57b'
+'vq27zn81f'
+'wh246s39p'
+'wh246s438'
+'xp68kg588'
+'zs25x8763')
+
+
+# get number of elements in the array
+ELEMENTS=${#ARRAY[@]}
+
+# zip from within the directory of each PID
+for (( i=0;i<$ELEMENTS;i++)); do
+    echo ${ARRAY[${i}]}
+    cd ${ARRAY[${i}]}
+    zip -r ../${ARRAY[${i}]}.zip .
+    cd ..
+done 
+```
+
+3. Make batch folder `batch_baseball` and get the zip files generated with `zip_bags.sh`
+```
+mkdir /data/tmp/batch_baseball
+rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
+```
+
+4. Ssh into the workers container and run `BagIngestService` for batch `batch_baseball`
+```
+$ bundle exec rails c
+> c = Hyrax::Migrator::Configuration.new
+> c.upload_storage_service = :file_system
+> c.ingest_storage_service = :file_system
+> c.file_system_path = "/data/tmp"
+> c.ingest_local_path = "/data/tmp" 
+> i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], c)
+> i.ingest
+```
+
+5. Inspect the logs in the workers container
+```
+tail -f log/development.log
+```
 
 ## Other Tasks
 
@@ -48,7 +115,7 @@ Example
 
 When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/tmp/batch_baseball` to get the PIDs to be removed for this folder/collection.
 
-lib/tasks/migration/bulk_delete.rake
+lib/tasks/migration/bulk_delete.rake:
 ```
 # frozen_string_literal: true
 
