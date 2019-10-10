@@ -7,6 +7,8 @@ config/initializers/hyrax_migrator.rb
 ```
 config.skip_field_mode = true
 config.migration_user = 'admin@example.org'
+config.upload_storage_service = :file_system
+config.ingest_storage_service = :file_system
 ```
 ### Tasks on a fresh OD2 Install
 
