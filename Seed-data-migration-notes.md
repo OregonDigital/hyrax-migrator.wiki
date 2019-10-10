@@ -1,8 +1,9 @@
 ## Setup
 
 ### Hyrax migrator configurations
-
+```
 config/initializers/hyrax_migrator.rb
+```
 ```
 config.skip_field_mode = true
 config.migration_user = 'gregorio.luisramirez@oregonstate.edu'
