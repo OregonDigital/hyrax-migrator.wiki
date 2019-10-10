@@ -26,7 +26,7 @@ Load workflows
 bundle exec rails hyrax:workflow:load
 ```
 
-## Ingest a bag
+## Ingest a single bag
 Pending
 
 
