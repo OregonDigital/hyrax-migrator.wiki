@@ -88,7 +88,7 @@ mkdir /data/tmp/batch_baseball
 rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 ```
 
-4. Ssh into the workers container and run `BagIngestService` for batch `batch_baseball`
+4. Get into the workers container and run `BagIngestService` for batch `batch_baseball`
 ```
 $ bundle exec rails c
 > c = Hyrax::Migrator::Configuration.new
