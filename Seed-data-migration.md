@@ -35,7 +35,10 @@ Load the console in the server container and run
 $ bundle exec rails c
 > pid = "3t945r08v"
 > file_path = "/data/tmp/3t945r08v.zip"
-> w = Hyrax::Migrator::Work.find_or_create(pid: pid, file_path: file_path)
+> w = Hyrax::Migrator::Work.find_by_pid(pid)
+> w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path) if w.blank?
+> m = Hyrax::Migrator::Middleware.default
+> m.start(w)
 ```
 To allow a restart, existing records would need to be removed for now (restart for existing records hasn't been implemented yet):
 ```
