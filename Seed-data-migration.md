@@ -37,7 +37,7 @@ $ bundle exec rails c
 > Hyrax::Migrator.config.upload_storage_service = :file_system
 > Hyrax::Migrator.config.ingest_storage_service = :file_system
 > pid = "3t945r08v"
-> file_path = "/data/tmp/3t945r08v.zip"
+> file_path = "/data/tmp/batch_baseball/3t945r08v.zip"
 > w = Hyrax::Migrator::Work.find_by_pid(pid)
 > w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path) if w.blank?
 > m = Hyrax::Migrator::Middleware.default
