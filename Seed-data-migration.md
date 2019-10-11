@@ -31,7 +31,7 @@ bundle exec rails hyrax:workflow:load
 
 ## Ingest a single zip bag
 
-1. scp bagsclean.tar.gz from OD1 server to a local folder like /data/tmp/ and untar, which would create bagsclean with subfolders for each seed data collections.
+1. scp bagsclean.tar.gz from OD1 server to a local folder `/data/tmp/` and untar, which would create bagsclean with subfolders for each seed data collections.
 
 2. Make a zip version of a single bag `/data/tmp/bagsclean/Baseball_jpegs/3t945r08v/` from within the folder, and move it to `/data/tmp/batch_baseball/3t945r08v.zip`.
 
