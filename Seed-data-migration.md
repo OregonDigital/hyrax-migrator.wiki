@@ -33,6 +33,9 @@ bundle exec rails hyrax:workflow:load
 Load the console in the server container and run
 ```
 $ bundle exec rails c
+> Hyrax::Migrator.config.skip_field_mode = true
+> Hyrax::Migrator.config.upload_storage_service = :file_system
+> Hyrax::Migrator.config.ingest_storage_service = :file_system
 > pid = "3t945r08v"
 > file_path = "/data/tmp/3t945r08v.zip"
 > w = Hyrax::Migrator::Work.find_by_pid(pid)
