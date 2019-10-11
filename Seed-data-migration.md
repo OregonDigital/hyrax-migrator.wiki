@@ -29,9 +29,24 @@ Load workflows
 bundle exec rails hyrax:workflow:load
 ```
 
-## Ingest a single bag
-Pending
-
+## Ingest a single zip bag
+Load the console in the server container and run
+```
+$ bundle exec rails c
+> pid = "3t945r08v"
+> file_path = "/data/tmp/3t945r08v.zip"
+> w = Hyrax::Migrator::Work.find_or_create(pid: pid, file_path: file_path)
+```
+To allow a restart, existing records would need to be removed for now (restart for existing records hasn't been implemented yet):
+```
+$ bundle exec rails c
+> pid = "3t945r08v"
+> gid = ActiveFedora::Base.find(pid).to_global_id.to_s if ActiveFedora::Base.exists?(pid)
+> Sipity::Entity.find_by(proxy_for_global_id: gid).delete if Sipity::Entity.find_by(proxy_for_global_id: gid).present?
+> ActiveFedora::Base.find(pid).delete if ActiveFedora::Base.exists?(pid)
+> ActiveFedora::Base.eradicate(pid)
+> Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_pid(pid).present?
+```
 
 ## Ingest a collection or group of zip bags in a folder
 1. scp `bagsclean.tar.gz` from OD1 server to a local folder like `/data/tmp/` and untar, which would create `bagsclean` with subfolders for each seed data collections. 
