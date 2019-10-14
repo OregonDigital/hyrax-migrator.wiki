@@ -118,6 +118,7 @@ rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 ```
 $ bundle exec rails c
 > c = Hyrax::Migrator::Configuration.new
+> c.skip_field_mode = true
 > c.upload_storage_service = :file_system
 > c.ingest_storage_service = :file_system
 > c.file_system_path = "/data/tmp"
