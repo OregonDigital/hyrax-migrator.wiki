@@ -37,26 +37,30 @@ bundle exec rails hyrax:workflow:load
 
 3. Load the console in the server container and run the following to migrate bag located at `/data/tmp/batch_baseball/3t945r08v.zip`:
 ```
-$ bundle exec rails c
-> Hyrax::Migrator.config.skip_field_mode = true
-> Hyrax::Migrator.config.upload_storage_service = :file_system
-> Hyrax::Migrator.config.ingest_storage_service = :file_system
-> pid = "3t945r08v"
-> file_path = "/data/tmp/batch_baseball/3t945r08v.zip"
-> w = Hyrax::Migrator::Work.find_by_pid(pid)
-> w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path) if w.blank?
-> m = Hyrax::Migrator::Middleware.default
-> m.start(w)
+bundle exec rails c
+```
+```
+Hyrax::Migrator.config.skip_field_mode = true
+Hyrax::Migrator.config.upload_storage_service = :file_system
+Hyrax::Migrator.config.ingest_storage_service = :file_system
+pid = "3t945r08v"
+file_path = "/data/tmp/batch_baseball/3t945r08v.zip"
+w = Hyrax::Migrator::Work.find_by_pid(pid)
+w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path) if w.blank?
+m = Hyrax::Migrator::Middleware.default
+m.start(w)
 ```
 To allow a restart, existing records would need to be removed for now (restart for existing records hasn't been implemented yet):
 ```
 $ bundle exec rails c
-> pid = "3t945r08v"
-> gid = ActiveFedora::Base.find(pid).to_global_id.to_s if ActiveFedora::Base.exists?(pid)
-> Sipity::Entity.find_by(proxy_for_global_id: gid).delete if Sipity::Entity.find_by(proxy_for_global_id: gid).present?
-> ActiveFedora::Base.find(pid).delete if ActiveFedora::Base.exists?(pid)
-> ActiveFedora::Base.eradicate(pid)
-> Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_pid(pid).present?
+```
+```
+pid = "3t945r08v"
+gid = ActiveFedora::Base.find(pid).to_global_id.to_s if ActiveFedora::Base.exists?(pid)
+Sipity::Entity.find_by(proxy_for_global_id: gid).delete if Sipity::Entity.find_by(proxy_for_global_id: gid).present?
+ActiveFedora::Base.find(pid).delete if ActiveFedora::Base.exists?(pid)
+ActiveFedora::Base.eradicate(pid)
+Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_pid(pid).present?
 ```
 
 ## Ingest a collection or group of zip bags in a folder
@@ -116,15 +120,17 @@ rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 
 4. Get into the workers container and run `BagIngestService` for batch `batch_baseball`
 ```
-$ bundle exec rails c
-> c = Hyrax::Migrator::Configuration.new
-> c.skip_field_mode = true
-> c.upload_storage_service = :file_system
-> c.ingest_storage_service = :file_system
-> c.file_system_path = "/data/tmp"
-> c.ingest_local_path = "/data/tmp" 
-> i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], c)
-> i.ingest
+bundle exec rails c
+```
+```
+c = Hyrax::Migrator::Configuration.new
+c.skip_field_mode = true
+c.upload_storage_service = :file_system
+c.ingest_storage_service = :file_system
+c.file_system_path = "/data/tmp"
+c.ingest_local_path = "/data/tmp" 
+i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], c)
+i.ingest
 ```
 
 5. Inspect the logs in the workers container
