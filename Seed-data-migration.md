@@ -52,7 +52,7 @@ m.start(w)
 ```
 To allow a restart, existing records would need to be removed for now (restart for existing records hasn't been implemented yet):
 ```
-$ bundle exec rails c
+bundle exec rails c
 ```
 ```
 pid = "3t945r08v"
