@@ -138,6 +138,45 @@ i.ingest
 tail -f log/development.log
 ```
 
+## Ingest a collection or group of zip bags in a folder with custom actor_stack on staging
+1. Transfer zip files to `/data/tmp/batch_baseball` on staging.
+```
+kubectl get pods
+kubectl cp /Users/luisramg/Projects/OD2/tmp/batch_baseball/*.zip <workers-pod>:/data/tmp/batch_baseball/
+```
+2. Get into the workers container and run `BagIngestService` for batch `batch_baseball`
+```
+kubectl exec -it <workers-pod> bash
+bundle exec rails c
+```
+```
+c = Hyrax::Migrator::Configuration.new
+c.skip_field_mode = true
+c.upload_storage_service = :file_system
+c.ingest_storage_service = :file_system
+c.file_system_path = "/data/tmp"
+c.ingest_local_path = "/data/tmp"
+c.migration_user = 'admin@example.org'
+
+# Prepare custom overrides file at
+# c.crosswalk_overrides_file = "tmp/crosswalk_overrides.yml"
+
+m = Hyrax::Migrator::Middleware::Configuration.new
+
+# remove or add actors
+# m.actor_stack.delete_at(0)
+
+m_config = Hyrax::Migrator::Serializers::MiddlewareConfigurationSerializer.serialize(m)
+
+i = Hyrax::Migrator::Services::BagIngestService.new(['batch_base_ball'], c, {middleware_config: m_config})
+i.ingest
+```
+
+3. Inspect the logs in the workers container
+```
+kubectl logs <workers-pod> --follow
+```
+
 ## Other Tasks
 
 ### Bulk delete by collection
