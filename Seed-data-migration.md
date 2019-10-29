@@ -168,7 +168,7 @@ m = Hyrax::Migrator::Middleware::Configuration.new
 
 m_config = Hyrax::Migrator::Serializers::MiddlewareConfigurationSerializer.serialize(m)
 
-i = Hyrax::Migrator::Services::BagIngestService.new(['batch_base_ball'], c, {middleware_config: m_config})
+i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], c, {middleware_config: m_config})
 i.ingest
 ```
 
