@@ -142,7 +142,7 @@ tail -f log/development.log
 1. Transfer zip files to `/data/tmp/batch_baseball` on staging.
 ```
 kubectl get pods
-kubectl cp /Users/luisramg/Projects/OD2/tmp/batch_baseball/*.zip <workers-pod>:/data/tmp/batch_baseball/
+kubectl cp tmp/batch_baseball/ <workers-pod>:/data/tmp/batch_baseball/
 ```
 2. Get into the workers container and run `BagIngestService` for batch `batch_baseball`
 ```
