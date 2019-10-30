@@ -159,7 +159,7 @@ c.ingest_local_path = "/data/tmp"
 c.migration_user = 'admin@example.org'
 
 # Prepare custom overrides file at
-# c.crosswalk_overrides_file = "tmp/crosswalk_overrides.yml"
+# c.crosswalk_overrides_file = File.join(Rails.root, 'tmp/crosswalk_overrides.yml')
 
 m = Hyrax::Migrator::Middleware::Configuration.new
 
