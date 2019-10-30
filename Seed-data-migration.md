@@ -43,10 +43,12 @@ bundle exec rails c
 Hyrax::Migrator.config.skip_field_mode = true
 Hyrax::Migrator.config.upload_storage_service = :file_system
 Hyrax::Migrator.config.ingest_storage_service = :file_system
+Hyrax::Migrator.config.file_system_path = "/data/tmp"
+Hyrax::Migrator.config.ingest_local_path = "/data/tmp"
 pid = "3t945r08v"
-file_path = "/data/tmp/batch_baseball/3t945r08v.zip"
-w = Hyrax::Migrator::Work.find_by_pid(pid)
-w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path) if w.blank?
+file_path = "/data/tmp/batch_baseball/#{pid}.zip"
+Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_pid(pid).present?
+w = Hyrax::Migrator::Work.create(pid: pid, file_path: file_path)
 m = Hyrax::Migrator::Middleware.default
 m.start(w)
 ```
