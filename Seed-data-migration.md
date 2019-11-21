@@ -233,8 +233,11 @@ bundle exec rake migration:bulk_delete
 ```
 
 ### Re-Ingest (non-asynchronous option)
+
 ```
-kubectl cp lib/tasks/migration/ingest.rake <workers-pod>:/data/lib/tasks/migration/
+$ od2
+$ kubectl get pods
+$ kubectl cp lib/tasks/migration/ingest.rake <workers-pod>:/data/lib/tasks/migration/
 ```
 ```
 lib/tasks/migration/ingest.rake
