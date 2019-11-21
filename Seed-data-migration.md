@@ -238,7 +238,7 @@ bundle exec rake migration:bulk_delete
 $ od2
 $ kubectl get pods
 $ kubectl cp lib/tasks/migration/ingest.rake <workers-pod>:/data/lib/tasks/migration/
-$ kubectl cp tmp/batch_test/ <workers-pod>:/data/tmp/batch_test/
+$ kubectl cp tmp/mytar.tar <workers-pod>:/data/tmp/
 ```
 ```
 lib/tasks/migration/ingest.rake
