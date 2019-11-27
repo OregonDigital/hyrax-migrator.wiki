@@ -125,13 +125,12 @@ rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 bundle exec rails c
 ```
 ```
-c = Hyrax::Migrator::Configuration.new
-c.skip_field_mode = true
-c.upload_storage_service = :file_system
-c.ingest_storage_service = :file_system
-c.file_system_path = "/data/tmp"
-c.ingest_local_path = "/data/tmp" 
-i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], c)
+Hyrax::Migrator.config.skip_field_mode = true
+Hyrax::Migrator.config.upload_storage_service = :file_system
+Hyrax::Migrator.config.ingest_storage_service = :file_system
+Hyrax::Migrator.config.file_system_path = "/data/tmp"
+Hyrax::Migrator.config.ingest_local_path = "/data/tmp"
+i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], Hyrax::Migrator.config)
 i.ingest
 ```
 
