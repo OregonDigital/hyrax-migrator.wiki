@@ -125,13 +125,19 @@ rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 bundle exec rails c
 ```
 ```
+# set configurations
 Hyrax::Migrator.config.skip_field_mode = true
 Hyrax::Migrator.config.upload_storage_service = :file_system
 Hyrax::Migrator.config.ingest_storage_service = :file_system
 Hyrax::Migrator.config.file_system_path = "/data/tmp"
 Hyrax::Migrator.config.ingest_local_path = "/data/tmp"
+
+# run ingest service
 i = Hyrax::Migrator::Services::BagIngestService.new(['batch_baseball'], Hyrax::Migrator.config)
 i.ingest
+
+# follow logs
+docker logs --follow <worker-container-id>
 ```
 
 5. Inspect the logs in the workers container
