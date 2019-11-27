@@ -237,7 +237,6 @@ bundle exec rake migration:bulk_delete
 ```
 $ od2
 $ kubectl get pods
-$ kubectl cp lib/tasks/migration/ingest.rake <workers-pod>:/data/lib/tasks/migration/
 $ kubectl cp tmp/mytar.tar <workers-pod>:/data/tmp/
 ```
 ```
@@ -287,6 +286,6 @@ end
 
 Example:
 ```
-bundle exec rake migration:ingest collection="batch_baseball"
+$ bundle exec rake migration:ingest collection="batch_baseball"
 ```
 collection `batch_baseball` is the base name in the directory `/data/tmp/batch_baseball`, which contains all the zip files.
