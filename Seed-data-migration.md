@@ -4,7 +4,7 @@
 ```
 config/initializers/hyrax_migrator.rb
 ```
-```
+```ruby
 config.skip_field_mode = true
 config.migration_user = 'admin@example.org'
 config.upload_storage_service = :file_system
@@ -39,7 +39,7 @@ bundle exec rails hyrax:workflow:load
 ```
 bundle exec rails c
 ```
-```
+```ruby
 Hyrax::Migrator.config.skip_field_mode = true
 Hyrax::Migrator.config.upload_storage_service = :file_system
 Hyrax::Migrator.config.ingest_storage_service = :file_system
@@ -56,7 +56,7 @@ To allow a restart, existing records would need to be removed for now (restart f
 ```
 bundle exec rails c
 ```
-```
+```ruby
 pid = "3t945r08v"
 gid = ActiveFedora::Base.find(pid).to_global_id.to_s if ActiveFedora::Base.exists?(pid)
 Sipity::Entity.find_by(proxy_for_global_id: gid).delete if Sipity::Entity.find_by(proxy_for_global_id: gid).present?
@@ -124,7 +124,7 @@ rsync -r -v /data/tmp/bagsclean/Baseball_jpegs/*.zip /data/tmp/batch_baseball/
 ```
 bundle exec rails c
 ```
-```
+```ruby
 # set configurations
 Hyrax::Migrator.config.skip_field_mode = true
 Hyrax::Migrator.config.upload_storage_service = :file_system
@@ -156,7 +156,7 @@ kubectl cp tmp/batch_baseball/ <workers-pod>:/data/tmp/batch_baseball/
 kubectl exec -it <workers-pod> bash
 bundle exec rails c
 ```
-```
+```ruby
 c = Hyrax::Migrator::Configuration.new
 c.skip_field_mode = true
 c.upload_storage_service = :file_system
