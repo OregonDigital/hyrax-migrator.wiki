@@ -73,7 +73,7 @@ Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_p
 ```
 /data/tmp/bagsclean/Baseball_jpegs/zip_bags.sh
 ```
-```
+```bash
 #!/bin/bash
 
 # Usage: cd into the collection folder 'Baseball_jpegs' and run bash zip_bags.sh
@@ -196,7 +196,7 @@ When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/
 ```
 /data/lib/tasks/migration/bulk_delete.rake
 ```
-```
+```ruby
 # frozen_string_literal: true
 
 namespace :migration do
@@ -248,7 +248,7 @@ $ kubectl cp tmp/mytar.tar <workers-pod>:/data/tmp/
 lib/tasks/migration/ingest.rake
 ```
 
-```
+```ruby
 # frozen_string_literal: true
 
 namespace :migration do
