@@ -194,7 +194,7 @@ Example
 
 When `batch_name` is `batch_baseball`, the task bellow will scan bags at `/data/tmp/batch_baseball` to get the PIDs, and then remove them from the system.
 ```
-/data/lib/tasks/migration/bulk_delete.rake
+lib/tasks/migration/bulk_delete.rake
 ```
 ```ruby
 # frozen_string_literal: true
@@ -205,7 +205,6 @@ namespace :migration do
     batch_name = 'batch_baseball'
     begin
       file_name = "bulk-delete-migrated-#{Date.today}.log"
-      logger = Logger.new(File.join(Rails.root, 'log', file_name))
       puts "Delete works already migrated at #{batch_name}"
       c = Hyrax::Migrator::Configuration.new
       batch_path = File.join(c.ingest_local_path, batch_name)
@@ -218,14 +217,14 @@ namespace :migration do
         ActiveFedora::Base.find(pid).delete if ActiveFedora::Base.exists?(pid)
         ActiveFedora::Base.eradicate(pid)
         Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_pid(pid).present?
-        logger.info("Successfully deleted #{pid}")
+        puts "Successfully deleted #{pid}"
       end
       puts "Done"
     rescue StandardError => e
       puts "Unable to delete #{pid}"
       puts "Error: #{e.message}"
       puts e.backtrace
-      logger.error "Unable to delete #{pid}: #{e.message}: #{e.backtrace}"
+      puts "Unable to delete #{pid}: #{e.message}: #{e.backtrace}"
       return nil
     end
   end
