@@ -202,9 +202,8 @@ lib/tasks/migration/bulk_delete.rake
 namespace :migration do
   desc 'Bulk delete migrated items'
   task bulk_delete: :environment do
-    batch_name = 'batch_baseball'
+    batch_name = ENV['collection']
     begin
-      file_name = "bulk-delete-migrated-#{Date.today}.log"
       puts "Delete works already migrated at #{batch_name}"
       c = Hyrax::Migrator::Configuration.new
       batch_path = File.join(c.ingest_local_path, batch_name)
