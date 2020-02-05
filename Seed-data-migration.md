@@ -75,43 +75,17 @@ Hyrax::Migrator::Work.find_by_pid(pid).delete if Hyrax::Migrator::Work.find_by_p
 ```
 ```bash
 #!/bin/bash
-
-# Usage: cd into the collection folder 'Baseball_jpegs' and run bash zip_bags.sh
-
-# Baseball jpegs (20) collection
-
-ARRAY=('3t945r08v'
-'4t64gn50h'
-'5138jf19t'
-'5t34sj883'
-'6t053g24j'
-'8c97kq715'
-'cc08hf952'
-'fb494874x'
-'js956g08w'
-'k0698775b'
-'ms35t889d'
-'pg15bf278'
-'rn3011720'
-'sq87bt983'
-'sx61dm57b'
-'vq27zn81f'
-'wh246s39p'
-'wh246s438'
-'xp68kg588'
-'zs25x8763')
-
-
-# get number of elements in the array
-ELEMENTS=${#ARRAY[@]}
-
-# zip from within the directory of each PID
-for (( i=0;i<$ELEMENTS;i++)); do
-    echo ${ARRAY[${i}]}
-    cd ${ARRAY[${i}]}
-    zip -r ../${ARRAY[${i}]}.zip .
+cd $1
+for assetdir in *
+do
+  if [ -d $assetdir ]
+  then
+    cd $assetdir
+    zip -r ../$assetdir.zip .
     cd ..
-done 
+    rm -rf $assetdir
+  fi
+done
 ```
 
 3. Make batch folder `batch_baseball` and get the zip files generated with `zip_bags.sh`
