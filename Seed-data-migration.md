@@ -6,6 +6,7 @@ config/initializers/hyrax_migrator.rb
 ```
 ```ruby
 config.skip_field_mode = true
+# these are defaults
 config.migration_user = 'admin@example.org'
 config.upload_storage_service = :file_system
 config.ingest_storage_service = :file_system
