@@ -1,4 +1,4 @@
-Copy files from OD2/config/initializers/migrator to OD1/tmp
+Copy files from OD2/config/initializers/migrator to a work directory
 * crosswalk.yml
 * crosswalk_overrides.yml
 * required_fields.yml
