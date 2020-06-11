@@ -1,14 +1,14 @@
-Copy files from OD2/config/initializers/migrator to a work directory
-* crosswalk.yml
-* crosswalk_overrides.yml
-* required_fields.yml
-
-Copy files from Hyrax-Migrator/lib/hyrax/migrator to OD1/lib/hyrax/migrator
+Current copies of these classes from Hyrax-Migrator/lib/hyrax/migrator need to be in OD1/lib/hyrax/migrator
 * crosswalk_metadata.rb
 * crosswalk_metadata_preflight.rb
 * required_fields.rb
 * asset_status.rb
 * preflight_checks.rb
+
+Copy files from OD2/config/initializers/migrator to a work directory
+* crosswalk.yml
+* crosswalk_overrides.yml
+* required_fields.yml
 
 Copy files from Hyrax-Migrator/lib/tasks/preflight_tools to OD1/lib/tasks/preflight_tools
 * preflight.rake
