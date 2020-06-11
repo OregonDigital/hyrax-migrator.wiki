@@ -1,18 +1,18 @@
 Copy files from OD2/config/initializers/migrator to OD1/tmp
-crosswalk.yml
-crosswalk_overrides.yml
-required_fields.yml
+* crosswalk.yml
+* crosswalk_overrides.yml
+* required_fields.yml
 
 Copy files from Hyrax-Migrator/lib/hyrax/migrator to OD1/lib/hyrax/migrator
-crosswalk_metadata.rb
-crosswalk_metadata_preflight.rb
-required_fields.rb
-asset_status.rb
-preflight_checks.rb
+* crosswalk_metadata.rb
+* crosswalk_metadata_preflight.rb
+* required_fields.rb
+* asset_status.rb
+* preflight_checks.rb
 
 Copy files from Hyrax-Migrator/lib/tasks/preflight_tools to OD1/lib/tasks/preflight_tools
-preflight.rake
+* preflight.rake
 
 to run:
-1. create a list of OD1 pids, one pid per line and place in a working directory
+1. create a list of OD1 pids, one pid per line and place in a working directory. 
 2. from the hydra directory: RAILS_ENV=production bundle exec rake preflight_tools:preflight work_dir=pathtoworkdir pidlist=pidlist.txt
