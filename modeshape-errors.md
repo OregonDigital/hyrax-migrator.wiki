@@ -31,9 +31,7 @@ end
 ```
 Usage:
 ```
-# see https://github.com/OregonDigital/OD2/blob/master/lib/tasks/migration/fixes.rake
 # pid is the work id
-
 bundle exec rake migration:fixes:create_workflow_entity pid=ABCD1243
 ```
 
