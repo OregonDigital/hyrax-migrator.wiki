@@ -1,4 +1,4 @@
-Transfer tar.gz from OD1 to OD2:
+1. Transfer tar.gz from OD1 to OD2:
 ```
 # seed data bags
 
@@ -30,7 +30,7 @@ cd tmp/shared
 tar xvzf Baseball_jpegs_seed_data.tar.gz
 ls -la Baseball_jpegs_seed_data_bags
 ```
-	3. Zip pids in bag folder
+3. Zip pids in bag folder
 ```	
 cd tmp/shared
 vim zip_bags.sh
@@ -50,7 +50,7 @@ done
 
 zip_bags.sh Baseball_jpegs_seed_data_bags
 ```
-	4. Run migrator
+4. Run migrator
 ```
 kubectl exec -it <workers-pod> bash
 bundle exec rails c
