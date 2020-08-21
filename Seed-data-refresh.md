@@ -1,6 +1,6 @@
 1. Transfer tar.gz from OD1 to OD2:
 ```
-# seed data bags
+# seed data bags in OD1
 
 $ ls -la /data1/batch/exports/*_seed_data.tar.gz
 Baseball_jpegs_seed_data.tar.gz
