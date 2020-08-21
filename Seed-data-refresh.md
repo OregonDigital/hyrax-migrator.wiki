@@ -21,7 +21,7 @@ The_Daily_Barometer_seed_data.tar.gz
 ```
 kubectl exec -it <workers-pod> bash
 cd tmp/shared
-scp deploy-rails@hydra-worker1.library.oregonstate.edu:/data1/batch/exports/Baseball_jpegs_seed_data.tar.gz .
+scp deploy-rails@<OD1-worker>:/data1/batch/exports/Baseball_jpegs_seed_data.tar.gz .
 ```
 2. Decompress tar file
 ```
