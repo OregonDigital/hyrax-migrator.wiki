@@ -19,6 +19,8 @@ SCARC_Audio_files_seed_data.tar.gz
 The_Daily_Barometer_seed_data.tar.gz
 ```
 ```
+# transfer Baseball_jpegs_seed_data.tar.gz from OD1 to OD2
+
 kubectl exec -it <workers-pod> bash
 cd tmp/shared
 scp deploy-rails@<OD1-worker>:/data1/batch/exports/Baseball_jpegs_seed_data.tar.gz .
