@@ -1,4 +1,9 @@
-1. Transfer tar.gz from OD1 to OD2:
+1. Setup: create OD collections and admin sets:
+```
+bundle exec rake oregon_digital:create_admin_sets
+bundle exec rake oregon_digital:create_collections
+```
+2. Transfer tar.gz from OD1 to OD2:
 ```
 # seed data bags in OD1
 
@@ -25,14 +30,14 @@ kubectl exec -it <workers-pod> bash
 cd tmp/shared
 scp deploy-rails@<OD1-worker>:/data1/batch/exports/Baseball_jpegs_seed_data.tar.gz .
 ```
-2. Decompress tar file
+3. Decompress tar file
 ```
 kubectl exec -it <workers-pod> bash
 cd tmp/shared
 tar xvzf Baseball_jpegs_seed_data.tar.gz
 ls -la Baseball_jpegs_seed_data_bags
 ```
-3. Zip pids in bag folder
+4. Zip pids in bag folder
 ```	
 cd tmp/shared
 vim zip_bags.sh
@@ -54,7 +59,7 @@ done
 chmod +x zip_bags.sh
 ./zip_bags.sh Baseball_jpegs_seed_data_bags
 ```
-4. Run migrator
+5. Run migrator
 ```
 kubectl exec -it <workers-pod> bash
 bundle exec rails c
