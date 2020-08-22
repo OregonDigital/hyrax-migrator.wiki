@@ -49,8 +49,10 @@ do
     rm -rf $assetdir
   fi
 done
-
-zip_bags.sh Baseball_jpegs_seed_data_bags
+```
+```
+chmod +x zip_bags.sh
+./zip_bags.sh Baseball_jpegs_seed_data_bags
 ```
 4. Run migrator
 ```
