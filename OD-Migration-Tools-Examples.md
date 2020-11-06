@@ -3,8 +3,8 @@ Example commands to make a pidlist for a given collection:
 Dump by collection:
 ```
 # Use asset-search tool in od-migration-tools
-$ ./bin/asset-search -d ./data/dump/
-> new
+$ ./asset-search -d ./searchdata/
+>
 
 > refine collection http://oregondigital.org/resource/oregondigital:osu-baseball
 
@@ -17,5 +17,5 @@ $ ./bin/asset-search -d ./data/dump/
 > exit
 
 # inspect output
-$ less data/dump/osubaseball.yml
+$ less searchdata/osubaseball.yml
 ```
