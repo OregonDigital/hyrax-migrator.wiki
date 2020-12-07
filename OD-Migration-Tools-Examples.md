@@ -5,8 +5,11 @@ Dump by collection:
 # Use asset-search tool in od-migration-tools
 $ ./asset-search -d ./searchdata/
 >
-
+# use refine command to filter
+# refine operates on current set and can be repeated
 > refine collection http://oregondigital.org/resource/oregondigital:osu-baseball
+> refine intact #filters out destroyed items
+> refine reviewed #filters out unreviewed items
 
 # dump by set for given collection
 > dump pidsbycollection osubaseball
