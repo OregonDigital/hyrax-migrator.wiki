@@ -1,0 +1,18 @@
+b = Hyrax::Migrator::Services::BagIngestService.new(['batchname'], Hyrax::Migrator.config)
+b.ingest
+
+# write report after a batch ingest
+b = Hyrax::Migrator::Services::BatchReporterService.new('batchname')
+b.write_report
+
+# For default list of verifiers, should be defined in the Hyrax::Migrator.config
+b = Hyrax::Migrator::Services::BatchVerificationService.new('batchname')
+b.verify
+
+# For custom list of verifiers, eg Metadata only
+b = Hyrax::Migrator::Services::BatchVerificationService.new('batchname', {verify_services: ['Hyrax::Migrator::Services::VerifyMetadataService']})
+b.verify
+
+# write report after running batch verification
+b = Hyrax::Migrator::Services::BatchReporterService.new('batchname', {data_list:[:verification]})
+b.write_report
