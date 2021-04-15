@@ -1,3 +1,4 @@
+```
 b = Hyrax::Migrator::Services::BagIngestService.new(['batchname'], Hyrax::Migrator.config)
 b.ingest
 
@@ -16,3 +17,4 @@ b.verify
 # write report after running batch verification
 b = Hyrax::Migrator::Services::BatchReporterService.new('batchname', {data_list:[:verification]})
 b.write_report
+```
