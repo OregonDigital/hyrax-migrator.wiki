@@ -4,8 +4,8 @@ Once any of the following actions have been taken, running any of the actions wi
 RAILS_ENV=production bundle exec rake migration:export_all export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
 
 # Export metadata only
-RAILS_ENV=production bundle exec rake migration:export_metadata_only export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
+RAILS_ENV=production bundle exec rake migration:export_metadata export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
 
 # Export content files
-RAILS_ENV=production bundle exec rake migration:export_content_only export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
+RAILS_ENV=production bundle exec rake migration:export_content export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
 ```
