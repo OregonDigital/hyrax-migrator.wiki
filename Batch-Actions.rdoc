@@ -1,7 +1,15 @@
 ```
+# set the batchname
 batchname = 
+
+# ingest
 b = Hyrax::Migrator::Services::BagIngestService.new([batchname], Hyrax::Migrator.config)
 b.ingest
+
+# update, for now metadata only
+middleware = {actor_stack: ['Hyrax::Migrator::Actors::CrosswalkMetadataActor', 'Hyrax::Migrator::Actors::UpdateWorkActor']}
+b = Hyrax::Migrator::Services::BatchUpdateService.new(batchname, {middleware_config: middleware })
+b.update
 
 # write report after a batch ingest
 b = Hyrax::Migrator::Services::BatchReporterService.new(batchname)
