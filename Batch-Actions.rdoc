@@ -1,9 +1,9 @@
 ```
 # set the batchname
-batchname = 
+batchname = 'b1'
 
-# ingest
-b = Hyrax::Migrator::Services::BagIngestService.new([batchname], Hyrax::Migrator.config)
+# ingest (note that for ingest, batchname can be an array of names)
+b = Hyrax::Migrator::Services::BagIngestService.new(batchname)
 b.ingest
 
 # update, for now metadata only
