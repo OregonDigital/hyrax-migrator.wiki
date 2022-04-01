@@ -10,6 +10,8 @@ $ ./asset-search -d ./searchdata/
 > refine collection http://oregondigital.org/resource/oregondigital:osu-baseball
 > refine intact #filters out destroyed items
 > refine reviewed #filters out unreviewed items
+> refine parent #only cpds
+> refine noparent #no cpds
 
 # dump by set for given collection
 > dump pidsbycollection osubaseball
