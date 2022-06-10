@@ -9,5 +9,5 @@ RAILS_ENV=production bundle exec rake migration:export_metadata export_dir=/od2_
 # Export content files
 RAILS_ENV=production bundle exec rake migration:export_content export_dir=/od2_migration/exports name=baseball pidlist=baseball_pids.txt
 
-# It is also possible to add new remediation methods on the fly by running the export in the rails console, adding the method to the class, and setting the remediation argument like this: 'fix_geonames|fix_another_thing'.
 ```
+It is also possible to add new remediation methods on the fly by running the export in the rails console, adding the method to the class, and setting the remediation argument like this: 'fix_geonames|fix_another_thing'.
