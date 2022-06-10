@@ -13,11 +13,15 @@ $ ./asset-search -d ./searchdata/
 > refine parent #only cpds
 > refine noparent #no cpds
 
-# dump by set for given collection
+# note that when providing a filename, only letters, numbers, and underscore may be used
+# dump all the pids with collection to file named osubaseball.yml
 > dump pidsbycollection osubaseball
 
-# dump pids only for given collection
+# dump all pids without collection to file
 > dump pids osubaseball
+
+# reset to do a new search
+> new
 
 > exit
 
