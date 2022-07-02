@@ -19,8 +19,8 @@ b.write_report
 b = Hyrax::Migrator::Services::BatchVerificationService.new(batchname)
 b.verify
 
-# For custom list of verifiers, eg Metadata only
-b = Hyrax::Migrator::Services::BatchVerificationService.new(batchname, {verify_services: ['Hyrax::Migrator::Services::VerifyMetadataService']})
+# For custom list of verifiers, eg LabelsExist only
+b = Hyrax::Migrator::Services::BatchVerificationService.new(batchname, {verify_services: ['Hyrax::Migrator::Services::VerifyLabelsExistService']})
 b.verify
 
 # write report after running batch verification
