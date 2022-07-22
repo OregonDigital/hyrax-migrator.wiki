@@ -7,7 +7,7 @@ b = Hyrax::Migrator::Services::BagIngestService.new(batchname)
 b.ingest
 
 # update, for now metadata only
-middleware = {actor_stack: ['Hyrax::Migrator::Actors::CrosswalkMetadataActor', 'Hyrax::Migrator::Actors::UpdateWorkActor']}
+middleware = {actor_stack: ['Hyrax::Migrator::Actors::CrosswalkMetadataActor', 'Hyrax::Migrator::Actors::UpdateWorkActor', 'Hyrax::Migrator::Actors::TerminalActor']}
 b = Hyrax::Migrator::Services::BatchUpdateService.new(batchname, {middleware_config: middleware })
 b.update
 
