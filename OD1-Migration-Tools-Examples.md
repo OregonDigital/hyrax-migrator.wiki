@@ -12,6 +12,8 @@ $ ./asset-search -d ./searchdata/
 > refine reviewed #filters out unreviewed items
 > refine parent #only cpds
 > refine noparent #no cpds
+> refine date created >= xxxx-xx-xx
+> refine date modified >= xxxx-xx-xx
 
 # note that when providing a filename, only letters, numbers, and underscore may be used
 # dump all the pids with collection to file named osubaseball.yml
