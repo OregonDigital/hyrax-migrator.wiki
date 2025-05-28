@@ -24,8 +24,8 @@ b = Hyrax::Migrator::Services::BatchVerificationService.new(batchname, {verify_s
 b.verify
 
 # write report after running batch verification
-b = Hyrax::Migrator::Services::BatchReporterService.new(batchname, {data_list:[:verification]})
-b.write_report
+br = Hyrax::Migrator::Services::BatchReporterService.new(batchname, {data_list:[:verification]})
+br.write_report
 # or
-b.screen_report
+br.screen_report
 ```
